@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vattz Auto 30초 데모</title>
 <meta name="claude:search" content="휴일공사 서류 자동화 프로그램 Vattz Auto(바츠봇)를 30초로 보여주는 자동 재생 데모. 자동 로그인, 공사 조회와 예약, 서류 자동 저장, 위반·벌점 집계, 일괄 인쇄, 엑셀 잠금 풀기 화면이 노트북과 휴대폰 틀 안에서 자막과 함께 넘어간다.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="휴일공사 서류 자동화 프로그램 Vattz Auto(바츠봇)의 주요 기능을 30초로 보여주는 데모">
 <link rel="icon" href="img/app-icon.png">
 <style>
@@ -246,5 +247,9 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) setPlaying(false); });
 paint(); requestAnimationFrame(loop);
 </script>
+<!-- 51work.bid 이용 현황: 데모를 열 때 1회 기록 (이름·IP 안 보냄) -->
+<script src="https://51work.bid/use.js" data-project="vaatz-bot" data-sub="데모" defer></script>
+<!-- 구글 방문 측정: 홈페이지(51work-site)의 ga.js 를 같이 쓴다. www.51work.bid 로 열 때만 동작 -->
+<script src="/ga.js" defer></script>
 </body>
 </html>
