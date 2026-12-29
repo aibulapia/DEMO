@@ -4,6 +4,7 @@
 
 - `stock/` : 안전용품 재고관리(Safety Stock) 30초 데모 — 주소 `www.51work.bid/demo/stock/`
 - `vattzautodemo/` : 휴일공사 서류 자동화(Vattz Auto, 바츠봇) 30초 데모 — 주소 `www.51work.bid/demo/vattzautodemo/`. 화면은 1.8A에 가상 자료를 넣어 만든 것이다.
+- `pocketboard/` : 포켓보드 PRO 30초 데모(설치·기본 사용법, 휴대폰용, 소리 없음) — 주소 `www.51work.bid/demo/pocketboard/`. 화면은 2.86에 가상 자료를 넣어 찍은 것이다.
 
 ## 구조
 
