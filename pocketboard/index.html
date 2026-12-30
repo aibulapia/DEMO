@@ -12,8 +12,9 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{color-scheme:light;background:#ffb01f;color:#1a1206;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14px 10px;display:flex;flex-direction:column;gap:10px}
+main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14px 10px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .track{display:flex;gap:4px}
 .seg{flex:1 1 auto;min-height:46px;padding:8px 2px 0;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
 .seg.on{font-weight:800}
@@ -22,7 +23,8 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 .cap{position:absolute;left:10px;right:10px;top:0;padding:13px 14px 14px;border-radius:16px;background:#1a1206;color:#ffd21f;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;word-break:keep-all;pointer-events:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
 .cap:empty{display:none}
 .cap small{display:block;font-size:18px;font-weight:700;letter-spacing:0;margin-top:4px;color:#fff}
-.stage{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#1a1206;border:4px solid #1a1206;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+/* 화면 그림은 가로1:세로2. 긴 휴대폰에서도 좌우가 잘리지 않게 세로를 폭의 2배까지만 쓴다 */
+.stage{position:relative;flex:1;min-height:0;max-height:calc((min(100vw,440px) - 36px)*2 + 8px);border-radius:20px;overflow:hidden;background:#1a1206;border:4px solid #1a1206;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.2,1);visibility:hidden}
 .cam.on{visibility:visible}
 .cam img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
@@ -84,10 +86,11 @@ let t=0,cur=-1,playing=false,last=0,px=.5,py=.5;
 // 화면을 무대 폭에 꽉 채우고, 누르는 자리가 가운데 오게 위아래로 움직인다
 function fit(){
   const s=steps[cur];if(!s||!s.img)return;
-  const W=stage.clientWidth,H=stage.clientHeight,w=Math.max(W,H/2),h=w*2,fy=s.fy??s.y??.5;
+  const W=stage.clientWidth,H=stage.clientHeight,w=W,h=w*2,fy=s.fy??s.y??.5;
   cam.style.width=w+'px';cam.style.height=h+'px';
   const y=Math.min(0,Math.max(H-h,H/2-fy*h)),cap=$('cap'),c=cap.offsetHeight;
-  cam.style.transform=`translate(${(W-w)/2}px,${y}px)`;
+  cam.style.transform=`translate(0,${y}px)`;
+  const d=Math.min(62,w*.18);tap.style.width=tap.style.height=d+'px';tap.style.margin=-d/2+'px';
   const at=s.below!=null?y+s.below*h:y+s.above*h-c;
   cap.style.transform=`translateY(${Math.min(H-c-10,Math.max(10,at))}px)`;
 }
