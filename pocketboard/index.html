@@ -60,17 +60,17 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 // ch = 위쪽 단계(CH) 번호. 장면마다 화면(img)과 시간(t, 초). x,y = 누르는 자리(0~1). fy = 가운데에 둘 높이. below/above = 자막을 그 높이의 아래/위에 둔다
 const CH=['설치·설정','내 공사','입력'];
 const SCENES=[
- {ch:0,cap:'받은 주소 누르기',shots:[{img:'link',t:3,below:.55,x:0.275,y:0.415,fy:.45}]},
- {ch:0,cap:'설치 누르기',shots:[{img:'inst',t:2,below:.58,x:.5,y:.512},{img:'home',t:1.3,below:.69,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
+ {ch:0,cap:'받은 주소 누르기',shots:[{img:'link',t:2.4,below:.55,x:0.275,y:0.415,fy:.45}]},
+ {ch:0,cap:'설치 누르기',shots:[{img:'inst',t:1.7,below:.58,x:.5,y:.512},{img:'home',t:1.3,below:.69,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
  {ch:0,cap:'내 공장 고르고 저장',shots:[{img:'fac0',t:1.4,above:.555,x:.194,y:.597,fy:.72},{img:'fac1',t:1.4,above:.88,x:.732,y:.926,fy:.72}]},
  {ch:1,cap:'오늘 할 공사 누르기',shots:[{img:'list0',t:1.7,below:.45,x:.5,y:.39,fy:.4}]},
  {ch:2,cap:'위치 넣기',sub:'층을 누르고 기둥 번호',shots:[{img:'in0',t:1.3,below:.51,x:.374,y:.395},{img:'loc1',t:.8,below:.51,x:.5,y:.464,fy:.42},{img:'loc2',t:.3,below:.51,fy:.42},{img:'loc3',t:.3,below:.51,fy:.42},{img:'loc4',t:.8,below:.51,fy:.42}]},
- {ch:2,cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,above:.625,x:.169,y:.669,fy:.66},{img:'sup1',t:1,above:.625,fy:.66}]},
- {ch:2,cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,below:.62,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,below:.62,x:.885,y:.509,fy:.5},{img:'man2',t:1,below:.62,fy:.5}]},
- {ch:2,cap:'연장이면 +',sub:'없으면 그냥 넘어가기',shots:[{img:'ext0',t:1.4,above:.58,x:.908,y:.625,fy:.62},{img:'ext1',t:1.2,above:.58,fy:.62}]},
- {ch:2,cap:'저장 + 카톡복사',shots:[{img:'ext1',t:1.3,above:.735,x:.5,y:.782,fy:.7},{img:'saved',t:.8,below:.45,fy:.2}]},
- {ch:2,cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,above:.56,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,above:.545,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1.2,below:.45,fy:.3,cap:'전송하면 보고 끝'}]},
- {ch:2,card:'outro',shots:[{t:1.3}]}
+ {ch:2,cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,above:.625,x:.169,y:.669,fy:.66},{img:'sup1',t:.7,above:.625,fy:.66}]},
+ {ch:2,cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,below:.62,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,below:.62,x:.885,y:.509,fy:.5},{img:'man2',t:.8,below:.62,fy:.5}]},
+ {ch:2,cap:'저장 + 카톡복사',shots:[{img:'save0',t:1.3,above:.735,x:.5,y:.782,fy:.7},{img:'saved',t:.8,below:.45,fy:.2}]},
+ {ch:2,cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,above:.56,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,above:.545,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1,below:.45,fy:.3,cap:'전송하면 보고 끝'}]},
+ {ch:2,cap:'연장할 때는',sub:'저장된 공사를 다시 누르기',shots:[{img:'done',t:1.2,below:.45,x:.5,y:.39,fy:.4},{img:'ext0',t:1.2,above:.58,x:.908,y:.625,fy:.62,cap:'연장 + 누르기',sub:'오후 5시 전까지'},{img:'ext1',t:1.2,above:.735,x:.5,y:.782,fy:.7,cap:'저장 한 번 더',sub:'저장 + 카톡복사'},{img:'saved2',t:.9,below:.45,fy:.2,cap:'연장도 보고 끝',sub:'카톡방에 한 번 더 붙여넣기'}]},
+ {ch:2,card:'outro',shots:[{t:1}]}
 ];
 const $=i=>document.getElementById(i),stage=$('stage'),cam=$('cam'),tap=$('tap');
 const steps=[];let T=0;
