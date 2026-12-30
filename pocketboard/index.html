@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>포켓보드 30초 데모</title>
-<meta name="claude:search" content="현장 점검 앱 포켓보드의 설치와 기본 사용법을 30초 동안 저절로 넘어가는 휴대폰 화면으로 보여주는 데모. 설치, 내 공장, 위치, 감독자, 인원, 연장, 저장, 카톡 붙여넣기 순서. 주황 바탕에 큰 자막과 누르는 손가락 표시가 나오는 애니메이션 사용 설명서.">
+<meta name="claude:search" content="현장 점검 앱 포켓보드의 설치와 기본 사용법을 30초 동안 저절로 넘어가는 휴대폰 화면으로 보여주는 데모. 설치·설정, 내 공사, 입력 세 단계. 주황 바탕에 큰 자막과 누르는 손가락 표시가 나오는 애니메이션 사용 설명서.">
 <meta name="description" content="포켓보드 설치부터 카톡 보고까지 30초 데모">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/app-icon.png">
@@ -12,18 +12,19 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{color-scheme:light;background:#ffb01f;color:#1a1206;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14px 10px;display:flex;flex-direction:column;gap:10px}
+main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14px 10px;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .track{display:flex;gap:4px}
-.seg{flex:var(--w) 0 0;min-width:0;height:26px;padding:10px 0;border:0;background:none;cursor:pointer}
-.seg span{display:block;height:6px;border-radius:3px;background:rgba(26,18,6,.2);overflow:hidden}
+.seg{flex:1 1 auto;min-height:46px;padding:8px 2px 0;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
+.seg.on{font-weight:800}
+.seg span{display:block;height:8px;margin-top:6px;border-radius:4px;background:rgba(26,18,6,.2);overflow:hidden}
 .seg i{display:block;height:100%;width:0;background:#1a1206}
-.cap{min-height:66px;display:flex;align-items:center;gap:12px}
-.cap b{flex:none;width:46px;height:46px;border-radius:50%;background:#1a1206;color:#ffb01f;display:grid;place-items:center;font-size:25px;font-weight:800}
-.cap b:empty{display:none}
-.cap p{margin:0;font-size:25px;line-height:1.22;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
-.cap small{display:block;font-size:16px;font-weight:600;letter-spacing:0;margin-top:3px}
-.stage{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#1a1206;border:4px solid #1a1206;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.cap{position:absolute;left:10px;right:10px;top:0;padding:13px 14px 14px;border-radius:16px;background:#1a1206;color:#ffd21f;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;word-break:keep-all;pointer-events:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.cap:empty{display:none}
+.cap small{display:block;font-size:18px;font-weight:700;letter-spacing:0;margin-top:4px;color:#fff}
+/* 화면 그림은 가로1:세로2. 긴 휴대폰에서도 좌우가 잘리지 않게 세로를 폭의 2배까지만 쓴다 */
+.stage{position:relative;flex:1;min-height:0;max-height:calc((min(100vw,440px) - 36px)*2 + 8px);border-radius:20px;overflow:hidden;background:#1a1206;border:4px solid #1a1206;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.2,1);visibility:hidden}
 .cam.on{visibility:visible}
 .cam img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
@@ -41,60 +42,64 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bar output{margin-left:auto;font-variant-numeric:tabular-nums;font-size:16px;font-weight:700}
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
-@media(max-height:560px){.cap{min-height:52px}.cap p{font-size:21px}.cap b{width:38px;height:38px;font-size:20px}}
-@media(prefers-reduced-motion:reduce){.cam{transition:none}}
+@media(max-height:600px),(max-width:340px){.cap{font-size:25px;padding:9px 10px 10px}.cap small{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.cam,.cap{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="track" id="track"></div>
-  <div class="cap"><b id="num"></b><p id="cap"></p></div>
   <div class="stage" id="stage">
     <div class="cam" id="cam"><div class="tap" id="tap"></div></div>
-    <div class="card" id="intro"><img src="img/app-icon.png" alt=""><h1>포켓보드</h1><p>설치부터 카톡 보고까지<br>30초 설명</p></div>
     <div class="card" id="outro"><img src="img/app-icon.png" alt=""><h1>끝!</h1><p>위치, 이름, 인원 넣고<br>저장만 누르세요</p></div>
+    <div class="cap" id="cap"></div>
     <div class="again" id="again">▶ 눌러서 계속 보기</div>
   </div>
   <div class="bar"><button id="play" type="button">멈춤</button><span>공사와 이름은 가상입니다</span><output id="time"></output></div>
 </main>
 <script>
 {
-// 장면마다 화면(img)과 시간(t, 초). x,y = 누르는 자리(0~1). fy = 가운데에 둘 높이. z = 확대
+// ch = 위쪽 단계(CH) 번호. 장면마다 화면(img)과 시간(t, 초). x,y = 누르는 자리(0~1). fy = 가운데에 둘 높이. below/above = 자막을 그 높이의 아래/위에 둔다
+const CH=['설치·설정','내 공사','입력'];
 const SCENES=[
- {name:'시작',card:'intro',shots:[{t:2}]},
- {name:'설치',cap:'링크를 열고 설치',shots:[{img:'inst',t:2,x:.5,y:.512},{img:'home',t:1.3,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
- {name:'내 공장',cap:'내 공장 고르고 저장',shots:[{img:'fac0',t:1.4,x:.194,y:.597,fy:.72},{img:'fac1',t:1.4,x:.732,y:.926,fy:.72}]},
- {name:'공사 고르기',cap:'오늘 할 공사 누르기',shots:[{img:'list0',t:1.7,x:.5,y:.39,fy:.4}]},
- {name:'위치',cap:'위치 넣기',sub:'층을 누르고 기둥 번호',shots:[{img:'in0',t:1.3,x:.374,y:.395},{img:'loc1',t:.8,x:.5,y:.464,fy:.42},{img:'loc2',t:.3,fy:.42},{img:'loc3',t:.3,fy:.42},{img:'loc4',t:.8,fy:.42}]},
- {name:'감독자',cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,x:.169,y:.669,fy:.66},{img:'sup1',t:1,fy:.66}]},
- {name:'인원',cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,x:.885,y:.509,fy:.5},{img:'man2',t:1,fy:.5}]},
- {name:'연장',cap:'연장이면 +',sub:'없으면 그냥 넘어가기',shots:[{img:'ext0',t:1.4,x:.908,y:.625,fy:.62},{img:'ext1',t:1.2,fy:.62}]},
- {name:'저장',cap:'저장 + 카톡복사',shots:[{img:'ext1',t:1.3,x:.5,y:.782,fy:.7},{img:'saved',t:1.2,fy:.2}]},
- {name:'카톡방',cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1.2,fy:.3,cap:'전송하면 보고 끝'}]},
- {name:'끝',card:'outro',shots:[{t:1.9}]}
+ {ch:0,cap:'받은 주소 누르기',shots:[{img:'link',t:2.4,below:.55,x:0.275,y:0.415,fy:.45}]},
+ {ch:0,cap:'설치 누르기',shots:[{img:'inst',t:1.7,below:.58,x:.5,y:.512},{img:'home',t:1.3,below:.69,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
+ {ch:0,cap:'내 공장 고르고 저장',shots:[{img:'fac0',t:1.4,above:.555,x:.194,y:.597,fy:.72},{img:'fac1',t:1.4,above:.88,x:.732,y:.926,fy:.72}]},
+ {ch:1,cap:'오늘 할 공사 누르기',shots:[{img:'list0',t:1.7,below:.45,x:.5,y:.39,fy:.4}]},
+ {ch:2,cap:'위치 넣기',sub:'층을 누르고 기둥 번호',shots:[{img:'in0',t:1.3,below:.51,x:.374,y:.395},{img:'loc1',t:.8,below:.51,x:.5,y:.464,fy:.42},{img:'loc2',t:.3,below:.51,fy:.42},{img:'loc3',t:.3,below:.51,fy:.42},{img:'loc4',t:.8,below:.51,fy:.42}]},
+ {ch:2,cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,above:.625,x:.169,y:.669,fy:.66},{img:'sup1',t:.7,above:.625,fy:.66}]},
+ {ch:2,cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,below:.62,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,below:.62,x:.885,y:.509,fy:.5},{img:'man2',t:.8,below:.62,fy:.5}]},
+ {ch:2,cap:'저장 + 카톡복사',shots:[{img:'save0',t:1.3,above:.735,x:.5,y:.782,fy:.7},{img:'saved',t:.8,below:.45,fy:.2}]},
+ {ch:2,cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,above:.56,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,above:.545,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1,below:.45,fy:.3,cap:'전송하면 보고 끝'}]},
+ {ch:2,cap:'연장할 때는',sub:'저장된 공사를 다시 누르기',shots:[{img:'done',t:1.2,below:.45,x:.5,y:.39,fy:.4},{img:'ext0',t:1.2,above:.58,x:.908,y:.625,fy:.62,cap:'연장 + 누르기',sub:'오후 5시 전까지'},{img:'ext1',t:1.2,above:.735,x:.5,y:.782,fy:.7,cap:'저장 한 번 더',sub:'저장 + 카톡복사'},{img:'saved2',t:.9,below:.45,fy:.2,cap:'연장도 보고 끝',sub:'카톡방에 한 번 더 붙여넣기'}]},
+ {ch:2,card:'outro',shots:[{t:1}]}
 ];
 const $=i=>document.getElementById(i),stage=$('stage'),cam=$('cam'),tap=$('tap');
 const steps=[];let T=0;
 SCENES.forEach((sc,si)=>{sc.at=T;sc.shots.forEach(sh=>{steps.push({...sh,si,at:T});T+=sh.t});sc.len=T-sc.at});
 const TOTAL=T,imgs={};
+const chs=CH.map((name,c)=>{const a=SCENES.filter(s=>s.ch===c);return{name,at:a[0].at,len:a.reduce((n,s)=>n+s.len,0)}});
 for(const s of steps)if(s.img&&!imgs[s.img]){const im=new Image();im.alt='';im.src='img/'+s.img+'.webp';cam.insertBefore(im,tap);imgs[s.img]=im}
-$('track').innerHTML=SCENES.map((s,i)=>`<button class="seg" type="button" style="--w:${s.len}" data-i="${i}" aria-label="${s.name}부터 보기"><span><i></i></span></button>`).join('');
-const bars=[...document.querySelectorAll('.seg i')];
+$('track').innerHTML=chs.map((c,i)=>`<button class="seg" type="button" style="--w:${c.len}" data-i="${i}" aria-label="${c.name} 단계부터 보기">${i+1} ${c.name}<span><i></i></span></button>`).join('');
+const segs=[...document.querySelectorAll('.seg')],bars=segs.map(b=>b.querySelector('i'));
 let t=0,cur=-1,playing=false,last=0,px=.5,py=.5;
 // 화면을 무대 폭에 꽉 채우고, 누르는 자리가 가운데 오게 위아래로 움직인다
 function fit(){
   const s=steps[cur];if(!s||!s.img)return;
-  const W=stage.clientWidth,H=stage.clientHeight,w=Math.max(W,H/2),h=w*2,fy=s.fy??s.y??.5;
+  const W=stage.clientWidth,H=stage.clientHeight,w=W,h=w*2,fy=s.fy??s.y??.5;
   cam.style.width=w+'px';cam.style.height=h+'px';
-  cam.style.transform=`translate(${(W-w)/2}px,${Math.min(0,Math.max(H-h,H/2-fy*h))}px)`;
+  const y=Math.min(0,Math.max(H-h,H/2-fy*h)),cap=$('cap'),c=cap.offsetHeight;
+  cam.style.transform=`translate(0,${y}px)`;
+  const d=Math.min(62,w*.18);tap.style.width=tap.style.height=d+'px';tap.style.margin=-d/2+'px';
+  const at=s.below!=null?y+s.below*h:y+s.above*h-c;
+  cap.style.transform=`translateY(${Math.min(H-c-10,Math.max(10,at))}px)`;
 }
 function show(i){
   cur=i;const s=steps[i],sc=SCENES[s.si];
-  $('intro').classList.toggle('on',sc.card==='intro');$('outro').classList.toggle('on',sc.card==='outro');
+  segs.forEach((b,k)=>b.classList.toggle('on',k===sc.ch));$('outro').classList.toggle('on',sc.card==='outro');
   cam.classList.toggle('on',!!s.img);
   for(const n in imgs)imgs[n].classList.toggle('on',n===s.img);
   const sub=s.sub||(!s.cap&&sc.sub);
-  $('num').textContent=sc.card?'':s.si;
   $('cap').innerHTML=sc.card?'':(s.cap||sc.cap)+(sub?`<small>${sub}</small>`:'');
   fit();
 }
@@ -111,7 +116,7 @@ function finger(){
 function paint(){
   let i=steps.findIndex(s=>t<s.at+s.t);if(i<0)i=steps.length-1;
   if(i!==cur)show(i);finger();
-  bars.forEach((b,k)=>b.style.width=Math.min(1,Math.max(0,(t-SCENES[k].at)/SCENES[k].len))*100+'%');
+  bars.forEach((b,k)=>b.style.width=Math.min(1,Math.max(0,(t-chs[k].at)/chs[k].len))*100+'%');
   $('time').textContent=Math.min(Math.floor(t+.001),Math.round(TOTAL))+' / '+Math.round(TOTAL)+'초';
 }
 const ended=()=>t>=TOTAL;
@@ -129,7 +134,7 @@ function loop(now){
 }
 stage.addEventListener('click',()=>set(!playing));
 $('play').addEventListener('click',()=>set(!playing));
-$('track').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;t=SCENES[b.dataset.i].at;if(playing){last=performance.now();paint()}else set(true)});
+$('track').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;t=chs[b.dataset.i].at+.001;if(playing){last=performance.now();paint()}else set(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)set(false)});
 addEventListener('resize',fit);
 paint();
