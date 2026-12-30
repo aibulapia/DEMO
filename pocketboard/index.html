@@ -19,9 +19,9 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 .seg.on{font-weight:800}
 .seg span{display:block;height:8px;margin-top:6px;border-radius:4px;background:rgba(26,18,6,.2);overflow:hidden}
 .seg i{display:block;height:100%;width:0;background:#1a1206}
-.cap{min-height:66px;display:flex;align-items:center}
-.cap p{margin:0;font-size:28px;line-height:1.22;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
-.cap small{display:block;font-size:16px;font-weight:600;letter-spacing:0;margin-top:3px}
+.cap{position:absolute;left:10px;right:10px;top:0;padding:13px 14px 14px;border-radius:16px;background:#1a1206;color:#ffd21f;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.4);text-align:center;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;word-break:keep-all;pointer-events:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.cap:empty{display:none}
+.cap small{display:block;font-size:18px;font-weight:700;letter-spacing:0;margin-top:4px;color:#fff}
 .stage{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#1a1206;border:4px solid #1a1206;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.2,1);visibility:hidden}
 .cam.on{visibility:visible}
@@ -40,36 +40,36 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bar output{margin-left:auto;font-variant-numeric:tabular-nums;font-size:16px;font-weight:700}
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
-@media(max-height:560px){.cap{min-height:52px}.cap p{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.cam{transition:none}}
+@media(max-height:600px),(max-width:340px){.cap{font-size:25px;padding:9px 10px 10px}.cap small{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.cam,.cap{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="track" id="track"></div>
-  <div class="cap"><p id="cap"></p></div>
   <div class="stage" id="stage">
     <div class="cam" id="cam"><div class="tap" id="tap"></div></div>
     <div class="card" id="outro"><img src="img/app-icon.png" alt=""><h1>끝!</h1><p>위치, 이름, 인원 넣고<br>저장만 누르세요</p></div>
+    <div class="cap" id="cap"></div>
     <div class="again" id="again">▶ 눌러서 계속 보기</div>
   </div>
   <div class="bar"><button id="play" type="button">멈춤</button><span>공사와 이름은 가상입니다</span><output id="time"></output></div>
 </main>
 <script>
 {
-// ch = 위쪽 단계(CH) 번호. 장면마다 화면(img)과 시간(t, 초). x,y = 누르는 자리(0~1). fy = 가운데에 둘 높이. z = 확대
+// ch = 위쪽 단계(CH) 번호. 장면마다 화면(img)과 시간(t, 초). x,y = 누르는 자리(0~1). fy = 가운데에 둘 높이. below/above = 자막을 그 높이의 아래/위에 둔다
 const CH=['설치·설정','내 공사','입력'];
 const SCENES=[
- {ch:0,cap:'받은 주소 누르기',shots:[{img:'link',t:3,x:0.275,y:0.415,fy:.45}]},
- {ch:0,cap:'설치 누르기',shots:[{img:'inst',t:2,x:.5,y:.512},{img:'home',t:1.3,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
- {ch:0,cap:'내 공장 고르고 저장',shots:[{img:'fac0',t:1.4,x:.194,y:.597,fy:.72},{img:'fac1',t:1.4,x:.732,y:.926,fy:.72}]},
- {ch:1,cap:'오늘 할 공사 누르기',shots:[{img:'list0',t:1.7,x:.5,y:.39,fy:.4}]},
- {ch:2,cap:'위치 넣기',sub:'층을 누르고 기둥 번호',shots:[{img:'in0',t:1.3,x:.374,y:.395},{img:'loc1',t:.8,x:.5,y:.464,fy:.42},{img:'loc2',t:.3,fy:.42},{img:'loc3',t:.3,fy:.42},{img:'loc4',t:.8,fy:.42}]},
- {ch:2,cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,x:.169,y:.669,fy:.66},{img:'sup1',t:1,fy:.66}]},
- {ch:2,cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,x:.885,y:.509,fy:.5},{img:'man2',t:1,fy:.5}]},
- {ch:2,cap:'연장이면 +',sub:'없으면 그냥 넘어가기',shots:[{img:'ext0',t:1.4,x:.908,y:.625,fy:.62},{img:'ext1',t:1.2,fy:.62}]},
- {ch:2,cap:'저장 + 카톡복사',shots:[{img:'ext1',t:1.3,x:.5,y:.782,fy:.7},{img:'saved',t:.8,fy:.2}]},
- {ch:2,cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1.2,fy:.3,cap:'전송하면 보고 끝'}]},
+ {ch:0,cap:'받은 주소 누르기',shots:[{img:'link',t:3,below:.55,x:0.275,y:0.415,fy:.45}]},
+ {ch:0,cap:'설치 누르기',shots:[{img:'inst',t:2,below:.58,x:.5,y:.512},{img:'home',t:1.3,below:.69,x:.384,y:.595,cap:'바탕 화면에서 열기'}]},
+ {ch:0,cap:'내 공장 고르고 저장',shots:[{img:'fac0',t:1.4,above:.555,x:.194,y:.597,fy:.72},{img:'fac1',t:1.4,above:.88,x:.732,y:.926,fy:.72}]},
+ {ch:1,cap:'오늘 할 공사 누르기',shots:[{img:'list0',t:1.7,below:.45,x:.5,y:.39,fy:.4}]},
+ {ch:2,cap:'위치 넣기',sub:'층을 누르고 기둥 번호',shots:[{img:'in0',t:1.3,below:.51,x:.374,y:.395},{img:'loc1',t:.8,below:.51,x:.5,y:.464,fy:.42},{img:'loc2',t:.3,below:.51,fy:.42},{img:'loc3',t:.3,below:.51,fy:.42},{img:'loc4',t:.8,below:.51,fy:.42}]},
+ {ch:2,cap:'내 이름 누르기',shots:[{img:'loc4',t:1.4,above:.625,x:.169,y:.669,fy:.66},{img:'sup1',t:1,above:.625,fy:.66}]},
+ {ch:2,cap:'인원 맞추기',sub:'업체 고르고 − +',shots:[{img:'man0',t:1.2,below:.62,x:.223,y:.575,fy:.5},{img:'man1',t:1.2,below:.62,x:.885,y:.509,fy:.5},{img:'man2',t:1,below:.62,fy:.5}]},
+ {ch:2,cap:'연장이면 +',sub:'없으면 그냥 넘어가기',shots:[{img:'ext0',t:1.4,above:.58,x:.908,y:.625,fy:.62},{img:'ext1',t:1.2,above:.58,fy:.62}]},
+ {ch:2,cap:'저장 + 카톡복사',shots:[{img:'ext1',t:1.3,above:.735,x:.5,y:.782,fy:.7},{img:'saved',t:.8,below:.45,fy:.2}]},
+ {ch:2,cap:'카톡방이 바로 열립니다',shots:[{img:'talk0',t:1.5,above:.56,x:.218,y:.611,fy:.6,sub:'빈칸을 길게 눌러 붙여넣기'},{img:'talk1',t:1.2,above:.545,x:.89,y:.696,fy:.6,cap:'전송하면 보고 끝'},{img:'talk2',t:1.2,below:.45,fy:.3,cap:'전송하면 보고 끝'}]},
  {ch:2,card:'outro',shots:[{t:1.3}]}
 ];
 const $=i=>document.getElementById(i),stage=$('stage'),cam=$('cam'),tap=$('tap');
@@ -86,7 +86,10 @@ function fit(){
   const s=steps[cur];if(!s||!s.img)return;
   const W=stage.clientWidth,H=stage.clientHeight,w=Math.max(W,H/2),h=w*2,fy=s.fy??s.y??.5;
   cam.style.width=w+'px';cam.style.height=h+'px';
-  cam.style.transform=`translate(${(W-w)/2}px,${Math.min(0,Math.max(H-h,H/2-fy*h))}px)`;
+  const y=Math.min(0,Math.max(H-h,H/2-fy*h)),cap=$('cap'),c=cap.offsetHeight;
+  cam.style.transform=`translate(${(W-w)/2}px,${y}px)`;
+  const at=s.below!=null?y+s.below*h:y+s.above*h-c;
+  cap.style.transform=`translateY(${Math.min(H-c-10,Math.max(10,at))}px)`;
 }
 function show(i){
   cur=i;const s=steps[i],sc=SCENES[s.si];
