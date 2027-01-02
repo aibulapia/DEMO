@@ -38,6 +38,8 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 .links{display:flex;gap:8px}
 .links a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 6px;border-radius:14px;background:#fff;color:#1a1206;font-size:17px;font-weight:800;text-decoration:none;white-space:nowrap}
 .links img,.card .links img{width:28px;height:28px;border-radius:7px;box-shadow:none;flex:none}
+/* 끝 화면에는 같은 단추가 가운데에 크게 나오므로 위쪽 것은 감춘다 */
+.fin .top{display:none}
 .card .links{flex-direction:column;width:100%;max-width:280px;margin-top:6px}
 .card .links a{flex:none;min-height:58px;font-size:21px;gap:10px}
 .card .links img{width:34px;height:34px}
@@ -50,20 +52,21 @@ main{height:100%;min-height:420px;max-width:440px;margin:0 auto;padding:12px 14p
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 @media(max-height:600px),(max-width:340px){.cap{font-size:25px;padding:9px 10px 10px}.cap small{font-size:16px}}
 @media(max-width:380px){.links{gap:6px}.links a{font-size:15px;gap:5px}.links img{width:24px;height:24px}}
+@media(max-height:600px){.card{gap:10px}.card>img{width:80px;height:80px;border-radius:20px}.card h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.cam,.cap{transition:none}}
 </style>
 </head>
 <body>
 <main>
+  <div class="links top"><a href="https://pb.51work.bid/" target="_blank" rel="noopener"><img src="img/app-icon.png" alt="">포켓보드 열기</a><a href="https://www.51work.bid/" target="_blank" rel="noopener"><img src="img/icon-51work.png" alt="">51work 홈페이지</a></div>
   <div class="track" id="track"></div>
   <div class="stage" id="stage">
     <div class="cam" id="cam"><div class="tap" id="tap"></div></div>
-    <div class="card" id="outro"><img src="img/app-icon.png" alt=""><h1>끝!</h1><p>위치, 이름, 인원 넣고<br>저장만 누르세요</p></div>
+    <div class="card" id="outro"><img src="img/app-icon.png" alt=""><h1>끝!</h1><p>위치, 이름, 인원 넣고<br>저장만 누르세요</p><div class="links"><a href="https://pb.51work.bid/" target="_blank" rel="noopener"><img src="img/app-icon.png" alt="">포켓보드 열기</a><a href="https://www.51work.bid/" target="_blank" rel="noopener"><img src="img/icon-51work.png" alt="">51work 홈페이지</a></div></div>
     <div class="cap" id="cap"></div>
     <div class="again" id="again">▶ 눌러서 계속 보기</div>
   </div>
   <div class="bar"><button id="play" type="button">멈춤</button><span>공사와 이름은 가상입니다</span><output id="time"></output></div>
-  <div class="links"><a href="https://pb.51work.bid/" target="_blank" rel="noopener"><img src="img/app-icon.png" alt="">포켓보드 열기</a><a href="https://www.51work.bid/" target="_blank" rel="noopener"><img src="img/icon-51work.png" alt="">51work 홈페이지</a></div>
 </main>
 <script>
 {
@@ -104,7 +107,7 @@ function fit(){
 }
 function show(i){
   cur=i;const s=steps[i],sc=SCENES[s.si];
-  segs.forEach((b,k)=>b.classList.toggle('on',k===sc.ch));$('outro').classList.toggle('on',sc.card==='outro');
+  segs.forEach((b,k)=>b.classList.toggle('on',k===sc.ch));$('outro').classList.toggle('on',sc.card==='outro');document.querySelector('main').classList.toggle('fin',sc.card==='outro');
   cam.classList.toggle('on',!!s.img);
   for(const n in imgs)imgs[n].classList.toggle('on',n===s.img);
   const sub=s.sub||(!s.cap&&sc.sub);
@@ -140,7 +143,7 @@ function loop(now){
   if(ended()){t=TOTAL;set(false);return}
   paint();requestAnimationFrame(loop);
 }
-stage.addEventListener('click',()=>set(!playing));
+stage.addEventListener('click',e=>{if(!e.target.closest('a'))set(!playing)});
 $('play').addEventListener('click',()=>set(!playing));
 $('track').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;t=chs[b.dataset.i].at+.001;if(playing){last=performance.now();paint()}else set(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)set(false)});
